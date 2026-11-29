@@ -14,7 +14,7 @@ export const en: Content = {
   hero: {
     greeting: "Hi, I'm Abdelaziz Laissaoui",
     role: 'AI / ML Engineer',
-    status: 'Looking for a 6-month AI / ML engineering internship from March 2027 · Créteil, France',
+    status: 'Looking for a 6-month AI / ML engineering internship from March 2027 · Île-de-France, France',
     pitch:
       'I build machine learning and LLM systems that are correct first and evaluated honestly, and I ship them as deployed software. Before AI, I spent two years as a freelance developer building production apps for real clients.',
     cvLabel: 'Download CV',
@@ -137,10 +137,10 @@ export const en: Content = {
   degrees: [
     {
       name: 'M2 IA2S – Artificial Intelligence, Data Science & Cyber-Physical Systems',
-      school: 'Université Paris-Est Créteil (UPEC)',
+      school: 'Université Paris-Est Île-de-France (UPEC)',
       schoolHref: 'https://www.u-pec.fr/fr/formation/double-diplome-du-graduate-program-intelligence-artificielle-gp-ia-master-intelligence-artificielle-science-des-donnees-et-systemes-cyber-physiques',
       dates: '2026 – 2027',
-      place: 'Créteil, France',
+      place: 'Île-de-France, France',
       highlight: 'Double degree with the Graduate Programme IA certificate.',
       coursework: 'Optimization for AI · Probability & Statistics for AI · Machine Learning & Reinforcement Learning · Deep Learning & Foundation Models · Knowledge Representation & Automated Reasoning · Intelligent Robotics & Physical AI · Software Engineering for Deploying AI Systems',
       note: 'Includes a 5–6 month AI internship starting March 2027.',

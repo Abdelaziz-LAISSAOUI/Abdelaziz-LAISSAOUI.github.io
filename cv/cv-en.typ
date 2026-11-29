@@ -6,7 +6,7 @@
   name: "Abdelaziz Laissaoui",
   title: "AI / Machine Learning Engineer Intern | 6-month internship from March 2027",
   contact: (
-    [Créteil, France],
+    [Île-de-France, France],
     [+33 PHONE],
     link("mailto:azizaissa2004@gmail.com")[azizaissa2004\@gmail.com],
   ),
@@ -20,7 +20,7 @@
 M2 AI & Data Science student (UPEC, Paris) with a final-year ML project at Ericsson on real LTE network data: breach prediction, time-series forecasting and federated learning, all evaluated on a leakage-safe backtest. I currently build an LLM agent with LangGraph, structured output and offline-replayable evaluation. 2 years of freelance software delivery: I ship Python/FastAPI services with Docker and CI to production.
 
 #section("Education")
-#entry([M2 Artificial Intelligence, Data Science & Cyber-Physical Systems (IA2S) + Graduate Programme AI], [2026 – 2027], sub: [Université Paris-Est Créteil (UPEC), France])
+#entry([M2 Artificial Intelligence, Data Science & Cyber-Physical Systems (IA2S) + Graduate Programme AI], [2026 – 2027], sub: [Université Paris-Est Île-de-France (UPEC), France])
 Deep Learning & Foundation Models, Machine Learning & Reinforcement Learning, Optimization for AI, Software Engineering for AI Systems.
 #entry([Master in Intelligent Computer Systems (SII)], [2024 – 2026], sub: [USTHB, Algiers, Algeria])
 Neural Networks & ML, Computer Vision, Data Mining, Information Retrieval, Metaheuristics.

@@ -7,7 +7,7 @@
   name: "Abdelaziz Laissaoui",
   title: "Stage de fin d'études Ingénieur IA / Machine Learning | 6 mois à partir de mars 2027",
   contact: (
-    [Créteil, France],
+    [Île-de-France, France],
     [+33 PHONE],
     link("mailto:azizaissa2004@gmail.com")[azizaissa2004\@gmail.com],
   ),
@@ -21,7 +21,7 @@
 M2 IA & Science des données (UPEC). PFE en machine learning chez Ericsson sur données réelles d'un réseau LTE : prédiction de SLA, séries temporelles, apprentissage fédéré. Je développe un agent LLM (LangGraph, évaluation rejouable). 2 ans de freelance : mise en production de services Python/FastAPI avec Docker et CI.
 
 #section("Formation")
-#entry([M2 Intelligence Artificielle, Science des Données et Systèmes Cyber-Physiques (IA2S)], [2026 – 2027], sub: [Université Paris-Est Créteil (UPEC), France | double diplôme avec le Graduate Programme IA])
+#entry([M2 Intelligence Artificielle, Science des Données et Systèmes Cyber-Physiques (IA2S)], [2026 – 2027], sub: [Université Paris-Est Île-de-France (UPEC), France | double diplôme avec le Graduate Programme IA])
 Deep learning et modèles de fondation, apprentissage par renforcement, optimisation pour l'IA, ingénierie des systèmes d'IA.
 #entry([Master Systèmes Informatiques Intelligents (SII)], [2024 – 2026], sub: [USTHB, Alger, Algérie])
 Réseaux de neurones et apprentissage automatique, vision artificielle, data mining, recherche d'information, métaheuristiques.

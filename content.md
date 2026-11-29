@@ -103,7 +103,7 @@ React · TypeScript · Vite · Tailwind CSS · TanStack Query · Zustand · Reac
 ## Education
 
 ### Master 2 IA2S – Artificial Intelligence, Data Science & Cyber-Physical Systems (Graduate Programme IA)
-**[Université Paris-Est Créteil (UPEC)](https://www.u-pec.fr/fr/formation/double-diplome-du-graduate-program-intelligence-artificielle-gp-ia-master-intelligence-artificielle-science-des-donnees-et-systemes-cyber-physiques) · 2026 – 2027 · Créteil, France**
+**[Université Paris-Est Île-de-France (UPEC)](https://www.u-pec.fr/fr/formation/double-diplome-du-graduate-program-intelligence-artificielle-gp-ia-master-intelligence-artificielle-science-des-donnees-et-systemes-cyber-physiques) · 2026 – 2027 · Île-de-France, France**
 Double degree: M2 IA2S + Graduate Programme IA certificate.
 Coursework: Optimization for AI · Probability & Statistics for AI · Feature Engineering · Machine Learning & Reinforcement Learning · Deep Learning & Foundation Models · Emerging AI Paradigms · Knowledge Representation & Automated Reasoning · Intelligent Robotics & Physical AI · Software Engineering for Deploying AI Systems · Deep Innovation Lab (research project written up as a paper)
 Includes a 5–6 month AI internship starting March 2027.

@@ -12,7 +12,7 @@ export const fr: Content = {
   hero: {
     greeting: 'Bonjour, je suis Abdelaziz Laissaoui',
     role: 'Ingénieur IA / ML',
-    status: "Recherche un stage de fin d'études de 6 mois en IA / ML à partir de mars 2027 · Créteil, France",
+    status: "Recherche un stage de fin d'études de 6 mois en IA / ML à partir de mars 2027 · Île-de-France, France",
     pitch:
       "Je conçois des systèmes de machine learning et de LLM fiables avant tout, évalués honnêtement, et je les livre sous forme de logiciels déployés. Avant l'IA, j'ai passé deux ans comme développeur freelance à mettre en production des applications pour de vrais clients.",
     cvLabel: 'Télécharger le CV',
