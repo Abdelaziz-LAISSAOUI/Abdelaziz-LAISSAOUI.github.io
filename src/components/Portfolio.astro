@@ -1,0 +1,663 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import type { Content, Locale } from '../data/types';
+import { url } from '../lib/url';
+
+interface Props {
+  c: Content;
+  locale: Locale;
+}
+
+const { c, locale } = Astro.props;
+const other = locale === 'en' ? { code: 'fr', label: 'FR', name: 'Français', href: url('fr/') } : { code: 'en', label: 'EN', name: 'English', href: url() };
+
+// Full-size (but still optimised) versions for when a thumbnail is clicked.
+const events = await Promise.all(
+  c.events.map(async (e) => ({
+    ...e,
+    full: await Promise.all(e.images.map(async (img) => (await getImage({ src: img, width: 1600 })).src)),
+  })),
+);
+
+const navItems = [
+  ['featured', c.nav.work],
+  ['experience', c.nav.experience],
+  ['education', c.nav.education],
+  ['events', c.nav.events],
+  ['skills', c.nav.skills],
+] as const;
+
+---
+
+<Base locale={locale} title={c.meta.title} description={c.meta.description}>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">Abdelaziz Laissaoui</a>
+      <nav aria-label="Sections">
+        <ul>
+          {navItems.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+        </ul>
+      </nav>
+      <a class="lang" href={other.href} hreflang={other.code} lang={other.code} title={other.name}>
+        <span aria-hidden="true">{other.label}</span><span class="sr-only">{other.name}</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <p class="eyebrow">{c.hero.greeting}</p>
+      <h1>{c.hero.role}</h1>
+      <p class="status"><span class="dot" aria-hidden="true"></span>{c.hero.status}</p>
+      <p class="pitch">{c.hero.pitch}</p>
+      <div class="actions">
+        <a class="btn primary" href={url(c.hero.cvHref)} download>{c.hero.cvLabel}</a>
+        <a class="btn" href="#contact">{c.hero.contactLabel}</a>
+        {c.contact.links.map((l) => <a class="btn ghost" href={l.href} rel="me noopener" target="_blank">{l.label}</a>)}
+      </div>
+    </section>
+
+    <section id="featured" class="wrap block">
+      <h2 class="section-title">{c.sections.featured}</h2>
+      <article class="card featured">
+        <div class="card-head">
+          <div>
+            <h3><a href={c.featured.href} target="_blank" rel="noopener">{c.featured.name}</a></h3>
+            <p class="subtitle">{c.featured.tagline}</p>
+          </div>
+          <span class="pill">{c.featured.status}</span>
+        </div>
+        <ul class="tags" aria-label={c.labels.stack}>{c.featured.stack.map((s) => <li>{s}</li>)}</ul>
+        <p class="intro">{c.featured.intro}</p>
+        <ul class="bullets">
+          {c.featured.bullets.map((b) => <li>{b.lead && <strong>{b.lead} </strong>}{b.text}</li>)}
+        </ul>
+        <a class="more" href={c.featured.href} target="_blank" rel="noopener">{c.labels.viewCode} →</a>
+      </article>
+    </section>
+
+    <section id="experience" class="wrap block">
+      <h2 class="section-title">{c.sections.experience}</h2>
+      <ol class="timeline">
+        {
+          c.jobs.map((j) => (
+            <li class="job">
+              <div class="job-meta">
+                <span class="dates">{j.dates}</span>
+                <span class="place">{j.place}</span>
+              </div>
+              <div class="job-body">
+                <h3>
+                  {j.role} · {j.orgHref ? <a href={j.orgHref} target="_blank" rel="noopener">{j.org}</a> : j.org}
+                </h3>
+                <p class="subtitle">{j.title}</p>
+                <ul class="tags" aria-label={c.labels.stack}>{j.stack.map((s) => <li>{s}</li>)}</ul>
+                {j.intro && <p class="intro">{j.intro}</p>}
+                <ul class="bullets">
+                  {j.bullets.map((b) => <li>{b.lead && <strong>{b.lead} </strong>}{b.text}</li>)}
+                </ul>
+                {j.note && <p class="note">{j.note}</p>}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section id="education" class="wrap block">
+      <h2 class="section-title">{c.sections.education}</h2>
+      <div class="stack">
+        {
+          c.degrees.map((d) => (
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>{d.name}</h3>
+                  <p class="subtitle">
+                    <a href={d.schoolHref} target="_blank" rel="noopener">{d.school}</a> · {d.place}
+                  </p>
+                </div>
+                <span class="dates">{d.dates}</span>
+              </div>
+              {d.highlight && <p class="highlight">{d.highlight}</p>}
+              <p class="coursework"><span class="label">{c.labels.coursework}:</span> {d.coursework}</p>
+              {d.note && <p class="note">{d.note}</p>}
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="events" class="wrap block">
+      <h2 class="section-title">{c.sections.events}</h2>
+      <p class="section-intro">{c.sections.eventsIntro}</p>
+      <ol class="events">
+        {
+          events.map((e) => (
+            <li class:list={['event', e.place && 'podium']}>
+              <span class="dates">{e.date}</span>
+              <div class="event-body">
+                <h3>
+                  {e.href ? <a href={e.href} target="_blank" rel="noopener">{e.name}</a> : e.name}
+                  {e.result && <span class:list={['medal', e.place === 1 ? 'gold' : 'silver']}>{e.place === 1 ? '🥇' : '🥈'} {e.result}</span>}
+                </h3>
+                <p class="subtitle">
+                  {e.organiserHref ? <a href={e.organiserHref} target="_blank" rel="noopener">{e.organiser}</a> : e.organiser}
+                </p>
+              </div>
+              {e.images.length > 0 && (
+                <div class="thumbs" aria-label={`${c.labels.photos}: ${e.name}`}>
+                  {e.images.map((img, i) => (
+                    <a href={e.full[i]} target="_blank" rel="noopener">
+                      <Image src={img} alt={`${e.name} (${i + 1})`} width={176} height={120} fit="cover" loading="lazy" />
+                    </a>
+                  ))}
+                </div>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section id="community" class="wrap block">
+      <h2 class="section-title">{c.sections.community}</h2>
+      <div class="grid2">
+        {
+          c.community.map((m) => (
+            <article class="card">
+              <span class="dates">{m.dates}</span>
+              <h3>{m.role}</h3>
+              <p class="subtitle"><a href={m.orgHref} target="_blank" rel="noopener">{m.org}</a></p>
+              <p>{m.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="skills" class="wrap block">
+      <h2 class="section-title">{c.sections.skills}</h2>
+      <dl class="skills">
+        {
+          c.skills.map((s) => (
+            <div>
+              <dt>{s.group}</dt>
+              <dd>{s.items}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="grid2 small-gap">
+        <div>
+          <h3 class="minor">{c.sections.languages}</h3>
+          <ul class="plain">
+            {c.languages.map((l) => <li><strong>{l.name}</strong> · {l.level}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h3 class="minor">{c.sections.beyond}</h3>
+          <ul class="plain">{c.beyond.map((b) => <li>{b}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap block contact">
+      <h2 class="section-title">{c.sections.contact}</h2>
+      <p>{c.contact.text}</p>
+      <p class="email"><a href={`mailto:${c.contact.email}`}>{c.contact.email}</a></p>
+      <ul class="plain inline">
+        {c.contact.links.map((l) => <li><a href={l.href} target="_blank" rel="me noopener">{l.label}</a></li>)}
+        <li><a href={url(c.hero.cvHref)} download>{c.hero.cvLabel} (PDF)</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>© {new Date().getFullYear()} Abdelaziz Laissaoui · <a href={other.href} hreflang={other.code}>{other.name}</a></p>
+  </footer>
+</Base>
+
+<style>
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 3.5rem;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  nav {
+    margin-left: auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav ul {
+    display: flex;
+    gap: 1.1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.92rem;
+    white-space: nowrap;
+  }
+  nav a:hover {
+    color: var(--text);
+  }
+  .lang {
+    font: 600 0.8rem var(--mono);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 0.2rem 0.5rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .lang:hover {
+    border-color: var(--accent);
+  }
+  @media (max-width: 720px) {
+    .brand {
+      display: none;
+    }
+    nav {
+      margin-left: 0;
+    }
+    .lang {
+      margin-left: auto;
+    }
+  }
+
+  .hero {
+    padding-top: 5rem;
+    padding-bottom: 3rem;
+  }
+  .eyebrow {
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 7vw, 3.8rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0.25rem 0 1rem;
+  }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: var(--accent-soft);
+    color: var(--text);
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+  }
+  .dot {
+    flex: none;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .pitch {
+    margin-top: 1.4rem;
+    font-size: 1.15rem;
+    max-width: 42rem;
+    color: var(--muted);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.8rem;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.55rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .btn:hover {
+    border-color: var(--accent);
+  }
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+  }
+  .btn.ghost {
+    background: transparent;
+  }
+
+  .block {
+    padding-top: 3rem;
+    padding-bottom: 1rem;
+  }
+  .section-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  .section-intro {
+    color: var(--muted);
+    margin: -0.5rem 0 1.25rem;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.5rem;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  @media (max-width: 720px) {
+    .card-head {
+      flex-direction: column-reverse;
+      gap: 0.5rem;
+    }
+    .card {
+      padding: 1.2rem;
+    }
+  }
+  h3 {
+    font-size: 1.12rem;
+    font-weight: 700;
+  }
+  h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  h3 a:hover {
+    color: var(--accent);
+  }
+  .featured h3 {
+    font-size: 1.5rem;
+  }
+  .subtitle {
+    color: var(--muted);
+    margin-top: 0.15rem;
+  }
+  .pill {
+    flex: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    list-style: none;
+    padding: 0;
+    margin: 0.8rem 0 0;
+  }
+  .tags li {
+    font: 0.76rem/1.5 var(--mono);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 0.05rem 0.45rem;
+    color: var(--muted);
+  }
+  .intro {
+    margin-top: 0.9rem;
+  }
+  .bullets {
+    margin-top: 0.7rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .bullets li::marker {
+    color: var(--accent);
+  }
+  .note {
+    margin-top: 0.8rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .more {
+    display: inline-block;
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+  .dates {
+    font: 0.82rem var(--mono);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .job {
+    display: grid;
+    grid-template-columns: 10.5rem 1fr;
+    gap: 1.25rem;
+    padding: 1.6rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .job:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .job-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .place {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  @media (max-width: 720px) {
+    .job {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+    .job-meta {
+      flex-direction: row;
+      gap: 0.75rem;
+    }
+  }
+
+  .stack {
+    display: grid;
+    gap: 1rem;
+  }
+  .highlight {
+    margin-top: 0.6rem;
+    font-weight: 600;
+  }
+  .coursework {
+    margin-top: 0.6rem;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .label {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .events {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .event {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .event:first-child {
+    border-top: 0;
+  }
+  .event h3 {
+    font-size: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .medal {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+  }
+  .medal.gold {
+    background: var(--gold-soft);
+    color: var(--gold);
+  }
+  .medal.silver {
+    background: var(--silver-soft);
+    color: var(--silver);
+  }
+  .thumbs {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .thumbs a {
+    display: block;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .thumbs img {
+    width: 88px;
+    height: 60px;
+    object-fit: cover;
+    transition: transform 0.2s;
+  }
+  .thumbs a:hover img {
+    transform: scale(1.06);
+  }
+  @media (max-width: 720px) {
+    .event {
+      grid-template-columns: 4rem 1fr;
+    }
+    .thumbs {
+      grid-column: 2;
+    }
+  }
+
+  .grid2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1rem;
+  }
+  .grid2 .card h3 {
+    margin-top: 0.3rem;
+  }
+  .grid2 .card p:last-child {
+    margin-top: 0.6rem;
+  }
+  .small-gap {
+    margin-top: 2rem;
+  }
+
+  .skills {
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .skills div {
+    display: grid;
+    grid-template-columns: 10.5rem 1fr;
+    gap: 1.25rem;
+  }
+  .skills dt {
+    font-weight: 600;
+  }
+  .skills dd {
+    margin: 0;
+    color: var(--muted);
+  }
+  @media (max-width: 720px) {
+    .skills div {
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
+    }
+  }
+  .minor {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .plain {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.25rem;
+  }
+  .plain.inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: 1rem;
+  }
+
+  .contact {
+    padding-bottom: 3rem;
+  }
+  .email {
+    margin-top: 0.8rem;
+    font-size: clamp(1.2rem, 4vw, 1.6rem);
+    font-weight: 700;
+  }
+  .email a {
+    text-decoration: none;
+  }
+  .footer {
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+    padding-bottom: 2.5rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+</style>
