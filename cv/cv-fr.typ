@@ -12,6 +12,7 @@
     link("mailto:azizaissa2004@gmail.com")[azizaissa2004\@gmail.com],
   ),
   links: (
+    link("https://abdelaziz-laissaoui.github.io")[abdelaziz-laissaoui.github.io],
     link("https://www.linkedin.com/in/abdelaziz-laissaoui-4426b9253/")[linkedin.com/in/abdelaziz-laissaoui-4426b9253],
     link("https://github.com/Abdelaziz-LAISSAOUI")[github.com/Abdelaziz-LAISSAOUI],
   ),

@@ -11,13 +11,14 @@
     link("mailto:azizaissa2004@gmail.com")[azizaissa2004\@gmail.com],
   ),
   links: (
+    link("https://abdelaziz-laissaoui.github.io")[abdelaziz-laissaoui.github.io],
     link("https://www.linkedin.com/in/abdelaziz-laissaoui-4426b9253/")[linkedin.com/in/abdelaziz-laissaoui-4426b9253],
     link("https://github.com/Abdelaziz-LAISSAOUI")[github.com/Abdelaziz-LAISSAOUI],
   ),
 )
 
 #section("Summary")
-M2 AI & Data Science student (UPEC, Paris) with a final-year ML project at Ericsson on real LTE network data: breach prediction, time-series forecasting and federated learning, all evaluated on a leakage-safe backtest. I currently build an LLM agent with LangGraph, structured output and offline-replayable evaluation. 2 years of freelance software delivery: I ship Python/FastAPI services with Docker and CI to production.
+M2 AI & Data Science student (UPEC, Île-de-France) with a final-year ML project at Ericsson on real LTE network data: breach prediction, time-series forecasting and federated learning, all evaluated on a leakage-safe backtest. I currently build an LLM agent with LangGraph, structured output and offline-replayable evaluation. 2 years of freelance software delivery: I ship Python/FastAPI services with Docker and CI to production.
 
 #section("Education")
 #entry([M2 Artificial Intelligence, Data Science & Cyber-Physical Systems (IA2S) + Graduate Programme AI], [2026 – 2027], sub: [Université Paris-Est Île-de-France (UPEC), France])

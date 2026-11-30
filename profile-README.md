@@ -1,6 +1,6 @@
 ## Hi, I'm Abdelaziz Laissaoui
 
-**AI / ML engineer**, currently in an M2 in Artificial Intelligence & Data Science at UPEC (Paris).\
+**AI / ML engineer**, currently in an M2 in Artificial Intelligence & Data Science at UPEC (Île-de-France).\
 **Looking for a 6-month AI / ML engineering internship (stage de fin d'études) from March 2027.**
 
 I build machine learning and LLM systems that are correct first and evaluated honestly, and I ship them as deployed software. Before AI, I spent two years as a freelance developer building production apps for real clients.
