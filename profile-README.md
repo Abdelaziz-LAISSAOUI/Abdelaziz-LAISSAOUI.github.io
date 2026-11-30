@@ -5,7 +5,7 @@
 
 I build machine learning and LLM systems that are correct first and evaluated honestly, and I ship them as deployed software. Before AI, I spent two years as a freelance developer building production apps for real clients.
 
-📫 [LinkedIn](https://www.linkedin.com/in/abdelaziz-laissaoui-4426b9253/) · azizaissa2004@gmail.com\
+🌐 [Portfolio](https://abdelaziz-laissaoui.github.io) · [LinkedIn](https://www.linkedin.com/in/abdelaziz-laissaoui-4426b9253/) · azizaissa2004@gmail.com\
 🗣️ Arabic (native) · French (C1) · English (C2)
 
 ---
