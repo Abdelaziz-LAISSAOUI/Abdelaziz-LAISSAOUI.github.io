@@ -29,7 +29,7 @@ Réseaux de neurones et apprentissage automatique, vision artificielle, data min
 Classé 9e sur 153. Algorithmique, probabilités et statistiques, bases de données, génie logiciel, systèmes d'exploitation.
 
 #section("Expérience")
-#entry([Stagiaire Ingénieur IA / ML (projet de fin d'études) – Ericsson], [févr. 2026 – juin 2026], sub: [Alger, Algérie | Python, PyTorch, LightGBM, Flower, SHAP, Streamlit])
+#entry([Stagiaire Ingénieur IA / ML (projet de fin d'études) – Ericsson], [févr. 2026 – juin 2026], sub: [Alger, Algérie | Python, PyTorch, LightGBM, Flower, SHAP, Streamlit | github.com/Abdelaziz-LAISSAOUI/lte-sla-early-warning])
 - Système d'alerte précoce qui prédit les dépassements de SLA à 7 jours sur 114 cellules LTE (600 jours de KPI) : 75 % des nouvelles dégradations du taux de coupure E-RAB signalées environ 6 jours à l'avance, contre 55 % pour la référence (PR-AUC 0,12 → 0,26).
 - Backtest glissant avec tests anti-fuite de données ; chaque alerte est expliquée avec SHAP.
 - Prévision du trafic journalier à 1–7 jours avec 9,7 % de WAPE (référence 11,3 %) et intervalles par prédiction conforme calibrés sur leur cible de 80 %.

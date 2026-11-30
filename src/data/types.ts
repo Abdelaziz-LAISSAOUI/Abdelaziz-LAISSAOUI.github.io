@@ -24,6 +24,8 @@ export interface Job {
   intro?: string;
   bullets: Bullet[];
   note?: string;
+  /** Optional link to the project's source code */
+  codeHref?: string;
 }
 
 export interface Featured {

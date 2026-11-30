@@ -16,13 +16,13 @@ I build machine learning and LLM systems that are correct first and evaluated ho
 Reads Factur-X, text PDFs and scans, validates them with deterministic checks (totals, per-rate VAT, SIREN/VAT checksums, legal mentions), proposes a balanced journal entry under the French chart of accounts (PCG), and sends doubtful cases to human review with a full audit log. The LLM never sets an amount. Evaluated on a labelled set of 54 synthetic invoices, including a prompt-injection case, with recorded model responses so the evals replay offline.\
 `Python` `FastAPI` `LangGraph` `Gemini API` `PostgreSQL` `pgvector` `Streamlit` `Docker`
 
-**Federated SLA-breach early warning for LTE networks**: final-year ML project at **Ericsson**\
+**[lte-sla-early-warning](https://github.com/Abdelaziz-LAISSAOUI/lte-sla-early-warning): Federated SLA-breach early warning for LTE networks**: final-year ML project at **Ericsson**\
 Built on real KPIs from a live LTE network (19 sites, 114 cells, 600 days), with every result measured on a leakage-safe rolling backtest:
 - Warns of **75%** of new E-RAB drop degradations about 6 days ahead (baseline: 55%).
 - Forecasts traffic 1–7 days ahead at **9.7% WAPE**, with conformal intervals that hit their 80% target.
 - Federated learning with one client per site: FedProx beats each site's own model on **17 of 19 sites**.
 
-*The code is not public yet and the data is under NDA.*\
+*The raw data is under NDA and is not in the repository.*\
 `PyTorch` `LightGBM` `Flower` `SHAP` `Streamlit`
 
 ---

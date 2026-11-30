@@ -28,7 +28,7 @@ Neural Networks & ML, Computer Vision, Data Mining, Information Retrieval, Metah
 Ranked 9th of 153. Algorithms, Probability & Statistics, Databases, Software Engineering, Operating Systems.
 
 #section("Experience")
-#entry([AI / ML Engineer Intern (final-year project) – Ericsson], [Feb 2026 – Jun 2026], sub: [Algiers, Algeria | Python, PyTorch, LightGBM, Flower, SHAP, Streamlit])
+#entry([AI / ML Engineer Intern (final-year project) – Ericsson], [Feb 2026 – Jun 2026], sub: [Algiers, Algeria | Python, PyTorch, LightGBM, Flower, SHAP, Streamlit | github.com/Abdelaziz-LAISSAOUI/lte-sla-early-warning])
 - Built an early-warning system predicting SLA breaches 7 days ahead on 114 LTE cells (600 days of KPIs): warned of 75% of new E-RAB drop degradations about 6 days in advance vs 55% for the baseline (PR-AUC 0.12 → 0.26).
 - Designed a rolling backtest with leakage tests, so every result is measured only on data the model could not have seen; explained each alert with SHAP.
 - Forecast daily traffic 1–7 days ahead at 9.7% WAPE (baseline 11.3%) with conformal prediction intervals calibrated to their 80% target.

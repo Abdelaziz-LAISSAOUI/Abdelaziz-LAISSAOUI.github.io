@@ -98,6 +98,7 @@ const navItems = [
                   {j.bullets.map((b) => <li>{b.lead && <strong>{b.lead} </strong>}{b.text}</li>)}
                 </ul>
                 {j.note && <p class="note">{j.note}</p>}
+                {j.codeHref && <a class="more" href={j.codeHref} target="_blank" rel="noopener">{c.labels.viewCode} →</a>}
               </div>
             </li>
           ))

@@ -72,7 +72,8 @@ export const en: Content = {
         { lead: 'Federated learning.', text: "One client per site with FedAvg, FedProx and per-site fine-tuning (PyTorch + Flower). FedProx reached 0.473 PR-AUC, against 0.421 for sites training alone and 0.516 with all data pooled, and beat a site's own model on 17 of 19 sites." },
         { lead: 'Ops dashboard.', text: 'A Streamlit app that replays the test period day by day: alert lists, incident triage with dispatch recommendations, cell drill-downs and network-wide views.' },
       ],
-      note: 'Code is not public and the data is under NDA.',
+      note: 'The code is public; the raw data is under NDA and not included.',
+      codeHref: `${GH}/lte-sla-early-warning`,
     },
     {
       role: 'Freelance Backend Developer',

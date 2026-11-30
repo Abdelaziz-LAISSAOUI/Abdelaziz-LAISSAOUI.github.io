@@ -29,6 +29,7 @@ Processes supplier invoices for a French accounting firm. It reads the invoice, 
 **Feb 2026 – Jun 2026 · Algiers, Algeria**
 **Federated SLA-Breach Early Warning for LTE Networks**
 Python · LightGBM · PyTorch · Flower · SHAP · Streamlit
+Code: [lte-sla-early-warning](https://github.com/Abdelaziz-LAISSAOUI/lte-sla-early-warning) (raw data under NDA, not included)
 
 Built on real LTE KPI data (114 cells, 19 sites, 600 days).
 

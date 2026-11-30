@@ -67,7 +67,7 @@ export const fr: Content = {
         { lead: 'Apprentissage fédéré.', text: 'Un client par site avec FedAvg, FedProx et fine-tuning par site (PyTorch + Flower). FedProx atteint 0,473 de PR-AUC, contre 0,421 en local et 0,516 avec toutes les données centralisées, et bat le modèle propre au site sur 17 sites sur 19.' },
         { lead: "Tableau de bord d'exploitation.", text: "Une application Streamlit qui rejoue la période de test jour par jour : listes d'alertes, triage des incidents avec recommandations d'intervention, détail par cellule et vues réseau." },
       ],
-      note: 'Le code n\'est pas public et les données sont sous NDA.',
+      note: 'Le code est public ; les données brutes sont sous NDA et ne sont pas incluses.',
     },
     {
       ...en.jobs[1],

@@ -3,6 +3,7 @@ Final year project (PFE) interhsip
 02/2026 - 06/2026 Algiers, Algeria: Ericsson
 Federated SLA-Breach Early Warning for LTE Networks
 Final year project on real LTE KPI data from my internship (114 cells, 600 days) · Python, LightGBM, PyTorch, Flower, Streamlit
+Code: https://github.com/Abdelaziz-LAISSAOUI/lte-sla-early-warning
 
 - Built an early-warning system that predicts which LTE cells will breach their SLA KPI thresholds within 7 days. It warned of 75% of new E-RAB drop degradations about 6 days ahead, against 55% for a breach-history baseline (PR-AUC 0.12 → 0.26).
 - Designed a backtest that keeps future data out of training: rolling time folds with a gap before each test window, plus tests that change future data and check that no earlier feature moves. Explained each alert in plain language with SHAP.
